@@ -1,0 +1,127 @@
+# ==================================================
+# .gitignore – Proyecto .NET (C#) | VS Code / Visual Studio
+# ==================================================
+#
+#  1. Compilación de .NET
+#  2. Paquetes NuGet
+#  3. Tests y cobertura
+#  4. Visual Studio
+#  5. VS Code
+#  6. JetBrains Rider
+#  7. Configuración local y secretos
+#  8. Sistema operativo
+#  9. Temporales y copias de seguridad
+# 10. Específico de este proyecto
+#
+# ==================================================
+
+
+# --------------------------------------------------
+# 1. Compilación de .NET
+# --------------------------------------------------
+[Bb]in/
+[Dd]ebug/
+[Ll]og/
+[Ll]ogs/
+[Oo]bj/
+[Rr]elease/
+artifacts/
+publish/
+*.binlog
+*.cache
+*.dll
+*.exe
+*.log
+*.pdb
+*.tmp
+
+
+# --------------------------------------------------
+# 2. Paquetes NuGet
+# --------------------------------------------------
+**/[Pp]ackages/*
+*.nupkg
+*.nuget.props
+*.nuget.targets
+*.snupkg
+project.lock.json
+
+
+# --------------------------------------------------
+# 3. Tests y cobertura
+# --------------------------------------------------
+[Tt]est[Rr]esult*/
+coverage/
+*.coverage
+*.trx
+coverage*.json
+coverage*.xml
+
+
+# --------------------------------------------------
+# 4. Visual Studio
+# --------------------------------------------------
+.vs/
+*.rsuser
+*.suo
+*.user
+*.userprefs
+
+
+# --------------------------------------------------
+# 5. VS Code
+# Se mantienen launch.json y tasks.json para poder ejecutar y depurar
+# --------------------------------------------------
+.history/
+.vscode/*
+!.vscode/launch.json
+!.vscode/tasks.json
+*.code-workspace
+
+
+# --------------------------------------------------
+# 6. JetBrains Rider
+# --------------------------------------------------
+.idea/
+*.sln.iml
+
+
+# --------------------------------------------------
+# 7. Configuración local y secretos
+# --------------------------------------------------
+.env
+*.env
+*.pfx
+*.publishsettings
+*.pubxml
+appsettings.Development.json
+appsettings.Local.json
+secrets.json
+
+
+# --------------------------------------------------
+# 8. Sistema operativo
+# --------------------------------------------------
+$RECYCLE.BIN/
+.DS_Store
+*.lnk
+[Dd]esktop.ini
+ehthumbs.db
+Thumbs.db
+
+
+# --------------------------------------------------
+# 9. Temporales y copias de seguridad
+# --------------------------------------------------
+*.bak
+*.swp
+*~
+~$*
+
+
+# --------------------------------------------------
+# 10. Específico de este proyecto
+# Archivos que genera el programa al ejecutarse
+# --------------------------------------------------
+pedido.json
+pregon.txt
