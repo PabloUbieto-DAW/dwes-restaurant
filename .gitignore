@@ -70,12 +70,9 @@ coverage*.xml
 
 # --------------------------------------------------
 # 5. VS Code
-# Se mantienen launch.json y tasks.json para poder ejecutar y depurar
 # --------------------------------------------------
 .history/
-.vscode/*
-!.vscode/launch.json
-!.vscode/tasks.json
+.vscode/
 *.code-workspace
 
 
