@@ -1,13 +1,12 @@
-
 namespace Models;
 
 public class Bebida : Producto, IDescontable, IConAlergenos
 {
-    public bool EsAlcoholica {get;set;}
-    public decimal PorcentajeDescuento {  get; set; }
+    public bool EsAlcoholica { get; set; }
+    public decimal PorcentajeDescuento { get; set; }
     public List<string> Alergenos { get; set; } = new List<string>();
 
-    public Bebida() {}
+    public Bebida() { }
     public Bebida(string name, decimal price, List<string> ingredientes, bool esAlcoholica) : base(name, price, ingredientes)
     {
         EsAlcoholica = esAlcoholica;
@@ -24,13 +23,13 @@ public class Bebida : Producto, IDescontable, IConAlergenos
 
     public decimal CalcularDescuento()
     {
-       return Precio *
-           PorcentajeDescuento / 100;
+        return Precio *
+            PorcentajeDescuento / 100;
     }
 
     public bool ContieneAlergeno(string alergeno)
     {
-          return Alergenos.Contains(alergeno);
+        return Alergenos.Contains(alergeno);
     }
 
     /*
@@ -43,5 +42,4 @@ public class Bebida : Producto, IDescontable, IConAlergenos
             return $"{Nombre} - {alcohol}";
         }
     */
-
 }

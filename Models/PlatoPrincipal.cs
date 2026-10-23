@@ -13,8 +13,8 @@ public class PlatoPrincipal : Producto, IDescontable
 
     public decimal CalcularDescuento()
     {
-         return Precio *
-           PorcentajeDescuento / 100;
+        return Precio *
+          PorcentajeDescuento / 100;
     }
 
     public override decimal CalcularPrecio()

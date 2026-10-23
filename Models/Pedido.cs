@@ -5,11 +5,11 @@ namespace Models;
 
 public class Pedido
 {
-    public List<PedidoLinea> PedidoLineas {get;set;}
-    public DateTime FechaCreacion {get;private set;}
-    public DateTime FechaEstimadaEntrega {get;set;}
-    public DateTime FechaEntrega {get;set;}
-    public PedidoEstados Estado {get;private set;} = PedidoEstados.Nuevo;
+    public List<PedidoLinea> PedidoLineas { get; set; }
+    public DateTime FechaCreacion { get; private set; }
+    public DateTime FechaEstimadaEntrega { get; set; }
+    public DateTime FechaEntrega { get; set; }
+    public PedidoEstados Estado { get; private set; } = PedidoEstados.Nuevo;
 
     public Pedido()
     {
@@ -17,10 +17,10 @@ public class Pedido
 
         FechaCreacion = DateTime.Now;
         FechaEstimadaEntrega = FechaCreacion.AddMinutes(1500);
-         Console.WriteLine($"Fecha: {FechaCreacion}");
+        Console.WriteLine($"Fecha: {FechaCreacion}");
         Console.WriteLine($"Fecha: {FechaCreacion:dd/MM/yyyy HH:mm}");
 
-        FechaEntrega = new DateTime(2026,12,10,21,30,0) ;
+        FechaEntrega = new DateTime(2026, 12, 10, 21, 30, 0);
         string fechaEntregaFormateada = FechaUtils.FormatearFechaCompleta(FechaEntrega);
 
         string fechaFormateada = FechaUtils.FormatearFechaCompleta(FechaCreacion);
@@ -36,27 +36,26 @@ public class Pedido
          Console.WriteLine($"Fecha: {fechaFormateada}");
 */
 
-/*
-        FechaEntrega = FechaCreacion.AddHours(1);
+        /*
+                FechaEntrega = FechaCreacion.AddHours(1);
 
-        if (FechaEntrega > FechaEstimadaEntrega )
-        {
-              Console.WriteLine("Pedido con retraso");
-        }
-        */
+                if (FechaEntrega > FechaEstimadaEntrega )
+                {
+                      Console.WriteLine("Pedido con retraso");
+                }
+                */
     }
 
     public void AnadirProducto(Producto producto, int cantidad)
     {
         Console.WriteLine($"Parametros de entrada: {producto.Nombre} x {cantidad}");
 
-        PedidoLinea pedidoLinea = new PedidoLinea(producto,cantidad);
+        PedidoLinea pedidoLinea = new PedidoLinea(producto, cantidad);
         PedidoLineas.Add(pedidoLinea);
-        
+
         Console.WriteLine($"Producto añadido: {pedidoLinea.Producto.Nombre} x {pedidoLinea.Cantidad}");
         pedidoLinea.MostrarDetalles();
     }
-
 
     public void MostrarPedido()
     {
@@ -68,26 +67,27 @@ public class Pedido
         }
     }
 
-/*
-    public void MostrarBebidas()
-    {
-        Console.WriteLine("\n--- Bebidas del pedido ---");
-
-        foreach (Producto producto in productos)
+    /*
+        public void MostrarBebidas()
         {
-            if (producto is Bebida bebida)
+            Console.WriteLine("\n--- Bebidas del pedido ---");
+
+            foreach (Producto producto in productos)
             {
-                bebida.MostrarDetalles();
-                Console.WriteLine($"Alcohólica: {bebida.EsAlcoholica}");
+                if (producto is Bebida bebida)
+                {
+                    bebida.MostrarDetalles();
+                    Console.WriteLine($"Alcohólica: {bebida.EsAlcoholica}");
+                }
             }
         }
-    }
-*/
+    */
+    
     public decimal CalcularTotal()
     {
         decimal total = 0;
 
-         foreach (PedidoLinea pedidoLinea in PedidoLineas)
+        foreach (PedidoLinea pedidoLinea in PedidoLineas)
         {
             total += pedidoLinea.CalcularSubtotal();
         }
@@ -98,7 +98,7 @@ public class Pedido
     public void Preparar()
     {
         //PedidoEstados.EnPreparacion
-       
+
     }
 
     public void MarcarComoEnviado()
@@ -107,6 +107,6 @@ public class Pedido
         {
             throw new InvalidOperationException("El pedido debe estar en preparación");
         }
-         Estado = PedidoEstados.Enviado;
+        Estado = PedidoEstados.Enviado;
     }
 }
