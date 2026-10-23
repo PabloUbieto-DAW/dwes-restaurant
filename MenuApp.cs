@@ -18,15 +18,17 @@ class MenuApp
 
         do
         {
-            Console.WriteLine("\n--- Menú del Restaurante ---");
+            Console.WriteLine("\n==============================");
+            Console.WriteLine("MENÚ DEL RESTAURANTE");
+            Console.WriteLine("==============================\n");
             Console.WriteLine("1. Añadir Plato Principal");
             Console.WriteLine("2. Añadir Bebida");
             Console.WriteLine("3. Añadir Postre");
             Console.WriteLine("4. Mostrar Pedido");
             Console.WriteLine("5. Calcular Total");
             Console.WriteLine("6. Comprobar productos con descuento");
-            Console.WriteLine("7. Salir");
-            Console.WriteLine("Selecciona una opción:");
+            Console.WriteLine("7. Salir\n");
+            Console.WriteLine("Selecciona una opción:\n");
 
             if (!int.TryParse(Console.ReadLine(), out opcion) ||  opcion < 1 ||  opcion > OpcionSalir)
             {
