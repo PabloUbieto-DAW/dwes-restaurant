@@ -1,3 +1,5 @@
+namespace Clase;
+
 using System.Data.Common;
 using System.Text.Json;
 using Models;
@@ -30,7 +32,7 @@ class MenuApp
             Console.WriteLine("7. Salir\n");
             Console.WriteLine("Selecciona una opción:\n");
 
-            if (!int.TryParse(Console.ReadLine(), out opcion) ||  opcion < 1 ||  opcion > OpcionSalir)
+            if (!int.TryParse(Console.ReadLine(), out opcion) || opcion < 1 || opcion > OpcionSalir)
             {
                 Console.WriteLine("Error: selecciona una opción válida (1-7).");
                 continue;
@@ -58,7 +60,7 @@ class MenuApp
                     guardarPedidoJson();
                     break;
                 case 6:
-                   ComprobarProductosConDescuento();
+                    ComprobarProductosConDescuento();
                     break;
                 case OpcionSalir:
                     Console.WriteLine("Adiós");
@@ -108,16 +110,18 @@ class MenuApp
 
             int cantidad = obtenerCantidad();
 
-            pedido.AnadirProducto(plato,cantidad);
+            pedido.AnadirProducto(plato, cantidad);
 
             Console.WriteLine("Plato añadido al pedido.");
-            
-        } catch (ArgumentOutOfRangeException ex)
+
+        }
+        catch (ArgumentOutOfRangeException ex)
         {
-             Console.WriteLine(ex.ToString());
-        }catch (Exception ex)
+            Console.WriteLine(ex.ToString());
+        }
+        catch (Exception ex)
         {
-             Console.WriteLine(ex.ToString());
+            Console.WriteLine(ex.ToString());
         }
     }
 
@@ -135,7 +139,7 @@ class MenuApp
             return;
         }
 
-         List<string> ingredientes = PedirIngredientes();
+        List<string> ingredientes = PedirIngredientes();
 
         Console.WriteLine("¿Es alcohólica? (sí/no):");
         string respuesta = Console.ReadLine().Trim().ToLower();
@@ -176,22 +180,23 @@ class MenuApp
             return;
         }
 
-         Console.WriteLine("¿Es sugarfree? (sí/no):");
+        Console.WriteLine("¿Es sugarfree? (sí/no):");
         string respuesta = Console.ReadLine().Trim().ToLower();
 
         bool esSugarFree = respuesta == "sí" || respuesta == "si";
 
         Postre postre =
             new Postre(nombre, precio, ingredientes, calorias, esSugarFree);
- 
+
         int cantidad = obtenerCantidad();
-        pedido.AnadirProducto(postre,cantidad);
+        pedido.AnadirProducto(postre, cantidad);
 
         Console.WriteLine("Postre añadido al pedido.");
     }
 
-    private void ComprobarProductosConDescuento() {
-       foreach (PedidoLinea pedidoLinea in pedido.PedidoLineas)
+    private void ComprobarProductosConDescuento()
+    {
+        foreach (PedidoLinea pedidoLinea in pedido.PedidoLineas)
         {
             Producto producto = pedidoLinea.Producto;
             if (producto is IDescontable descontable)
@@ -204,16 +209,16 @@ class MenuApp
             }
         }
     }
-    
+
     private int obtenerCantidad()
     {
-         Console.WriteLine("Cantidad del producto:");
-         if (!int.TryParse(Console.ReadLine(), out int cantidad) ||
-            cantidad <= 0)
+        Console.WriteLine("Cantidad del producto:");
+        if (!int.TryParse(Console.ReadLine(), out int cantidad) ||
+           cantidad <= 0)
         {
             Console.WriteLine("Error: la cantidad debe ser un número positivo.");
-           // return 0;
-           throw new ArgumentOutOfRangeException();
+            // return 0;
+            throw new ArgumentOutOfRangeException();
         }
 
         return cantidad;
@@ -223,18 +228,19 @@ class MenuApp
     {
         try
         {
-           decimal total = pedido.CalcularTotal();
+            decimal total = pedido.CalcularTotal();
             Console.WriteLine($"\nTotal a pagar: {total:C}");
             pedido.Preparar();
-            pedido.MarcarComoEnviado(); 
-        } catch (Exception ex)
-        {
-             Console.WriteLine(ex.ToString());
+            pedido.MarcarComoEnviado();
         }
-        
+        catch (Exception ex)
+        {
+            Console.WriteLine(ex.ToString());
+        }
+
     }
-     
-     private void guardarPedidoJson()
+
+    private void guardarPedidoJson()
     {
         string json = JsonSerializer.Serialize(pedido);
         File.WriteAllText("pedido.json", json);
@@ -244,10 +250,10 @@ class MenuApp
     {
         Pedido pedido = new Pedido();
         string filePath = "pedido.json";
-    if (File.Exists(filePath))
+        if (File.Exists(filePath))
         {
-           string json = File.ReadAllText(filePath);
-        pedido = JsonSerializer.Deserialize<Pedido>(json); 
+            string json = File.ReadAllText(filePath);
+            pedido = JsonSerializer.Deserialize<Pedido>(json);
         }
 
         return pedido;
