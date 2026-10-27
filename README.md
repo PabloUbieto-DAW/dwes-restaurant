@@ -1,12 +1,12 @@
 # Restaurant
 
-Aplicación de consola en C# para la gestión de pedidos de un restaurante, desarrollada como práctica del módulo de Desarrollo Web en Entorno Servidor del Ciclo Superior de Desarrollo de Aplicaciones Web (DAW).
+Aplicación de consola en C# para la gestión de pedidos de un restaurante, desarrollada como práctica del módulo **Desarrollo Web en Entorno Servidor** · Grado Superior en DAW · Centro San Valero.
 
 ![C#](https://img.shields.io/badge/C%23-512BD4?style=flat&logo=dotnet&logoColor=white)
 ![.NET 8](https://img.shields.io/badge/.NET-8.0-512BD4?style=flat&logo=dotnet&logoColor=white)
 ![Estado](https://img.shields.io/badge/estado-en_desarrollo-orange?style=flat)
 
-## 📖 ¿Qué es Restaurant?
+## 📖 Descripción
 
 Restaurant simula la gestión de los pedidos de un restaurante: permite registrar los productos que pide un cliente, calcular el importe total y guardar el pedido para recuperarlo más adelante.
 
@@ -16,7 +16,7 @@ El proyecto aplica los fundamentos de la programación orientada a objetos en C#
 
 **Productos**
 
-- Platos principales, bebidas y postres con sus ingredientes
+- Entrantes, platos principales, bebidas y postres con sus ingredientes
 - Combos formados por un plato principal, una bebida y un postre
 - Descuentos en los productos que lo admiten
 - Control de alérgenos en las bebidas
@@ -61,6 +61,6 @@ dotnet run
 
 ## 👤 Autor
 
-**Pablo Ubieto Foncillas**
+**Pablo Ubieto Foncillas** · [GitHub](https://github.com/PabloUbieto) · [LinkedIn](https://www.linkedin.com/in/pablo-ubieto-foncillas)
 
-Curso: 2º DAW - 2026/2027 · Desarrollo Web en Entorno Servidor
+2º DAW · Centro San Valero · Curso 2026/2027 · Desarrollo Web en Entorno Servidor
