@@ -1,18 +1,27 @@
+<div align="center">
+
+**Español** | [English](README.en.md)
+
 # Restaurant
 
-Aplicación de consola en C# para la gestión de pedidos de un restaurante, desarrollada como práctica del módulo **Desarrollo Web en Entorno Servidor** · Grado Superior en DAW · Centro San Valero.
+Aplicación de consola en C# para gestionar los pedidos de un restaurante.
 
-![C#](https://img.shields.io/badge/C%23-512BD4?style=flat&logo=dotnet&logoColor=white)
-![.NET 8](https://img.shields.io/badge/.NET-8.0-512BD4?style=flat&logo=dotnet&logoColor=white)
-![Estado](https://img.shields.io/badge/estado-en_desarrollo-orange?style=flat)
+</div>
 
-## 📖 Descripción
+## Descripción
+
+Práctica del módulo **Desarrollo Web en Entorno Servidor** · Grado Superior en DAW · Centro San Valero.
 
 Restaurant simula la gestión de los pedidos de un restaurante: permite registrar los productos que pide un cliente, calcular el importe total y guardar el pedido para recuperarlo más adelante.
 
-El proyecto aplica los fundamentos de la programación orientada a objetos en C#: herencia, clases abstractas, interfaces y polimorfismo.
+El proyecto aplica los fundamentos de la programación orientada a objetos en C#:
 
-## 📋 Funcionalidades
+- Herencia y clases abstractas: `Producto` y sus clases derivadas
+- Interfaces: `IDescontable` e `IConAlergenos`
+- Polimorfismo: listas de `Producto` con entrantes, platos, bebidas y postres
+- Serialización JSON polimórfica con `System.Text.Json`
+
+## Funcionalidades
 
 **Productos**
 
@@ -25,30 +34,14 @@ El proyecto aplica los fundamentos de la programación orientada a objetos en C#
 
 - Añadir productos indicando la cantidad
 - Consultar el pedido actual y calcular el total
-- Gestionar el estado del pedido
+- Gestionar el estado del pedido: nuevo, pendiente, en preparación, enviado, entregado, cancelado o perdido
 - Guardar el pedido en JSON y recuperarlo al volver a abrir la aplicación
 
-## 🛠️ Tecnologías
+## Tecnologías
 
-| Categoría | Tecnología |
-|---|---|
-| Lenguaje | C# |
-| Framework | .NET 8 |
-| Persistencia | JSON (System.Text.Json) |
-| Entorno de desarrollo | Visual Studio Code |
-| Control de versiones | Git / GitHub |
+C# · .NET 8 · JSON (System.Text.Json) · Visual Studio Code · Git / GitHub
 
-## 🚀 Puesta en marcha
-
-**Requisitos:** [.NET SDK 8.0](https://dotnet.microsoft.com/download/dotnet/8.0)
-
-```bash
-git clone https://github.com/PabloUbieto-DAW/dwes-restaurant.git
-cd dwes-restaurant
-dotnet run
-```
-
-## 📁 Estructura
+## Estructura
 
 ```
 ├── Clase/        # Código explicado en clase (demo y menú original)
@@ -59,8 +52,26 @@ dotnet run
 └── Restaurant.sln
 ```
 
-## 👤 Autor
+## Puesta en marcha
 
-**Pablo Ubieto Foncillas** · [GitHub](https://github.com/PabloUbieto) · [LinkedIn](https://www.linkedin.com/in/pablo-ubieto-foncillas)
+**Requisitos:** [.NET SDK 8.0](https://dotnet.microsoft.com/download/dotnet/8.0)
+
+```bash
+git clone https://github.com/PabloUbieto-DAW/dwes-restaurant.git
+cd dwes-restaurant
+dotnet run
+```
+
+`Program.cs` contiene la práctica del módulo. El menú original de clase está en `Clase/` y se activa descomentando las líneas del principio de `Program.cs`.
+
+## Autor
+
+Pablo Ubieto Foncillas ([@PabloUbieto](https://github.com/PabloUbieto))
+
+---
+
+<div align="center">
 
 2º DAW · Centro San Valero · Curso 2026/2027 · Desarrollo Web en Entorno Servidor
+
+</div>
